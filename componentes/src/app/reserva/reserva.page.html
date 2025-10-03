@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button href="/principal">back</ion-button>
+      </ion-buttons>
+      <ion-title>Gestión de Reservas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <form >
+    <ion-item>
+      <ion-label position="stacked">Días</ion-label>
+      <ion-input #dias type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Fecha Inicio</ion-label>
+      <ion-input #fechainicio type="date"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Fecha Fin</ion-label>
+      <ion-input #fechafin type="date"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Auto</ion-label>
+      <ion-input #auto type="text"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Total a pagar</ion-label>
+      <ion-input #totalapagar type="number"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Método de Pago</ion-label>
+      <ion-input #metodopagp type="text"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" (click)="reserva(dias,fechainicio,fechafin,auto,totalapagar,metodopagp)">Registrar</ion-button>
+  </form>
+</ion-content>

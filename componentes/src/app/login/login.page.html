@@ -1,0 +1,56 @@
+<ion-header collapse="condense">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button default-href="#"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <form class="form">
+    <img src="../../assets/Computer login-rafiki.png" />
+    <span class="input-span">
+      <label for="email" class="label">Email</label>
+      <input #email type="email" name="email" id="email"
+    /></span>
+    <span class="input-span">
+      <label for="password" class="label">Password</label>
+
+      <ion-input #password type="password" value="">
+        <ion-input-password-toggle
+          slot="end"
+          #password
+          type="password"
+          name="password"
+        ></ion-input-password-toggle>
+      </ion-input>
+    </span>
+    <input
+      class="submit"
+      type="submit"
+      (click)="login(email, password)"
+      value="Iniciar sesion"
+    />
+    <span class="span">Don't have an account? <a href="#">Sign up</a></span>
+    
+    <!--<ion-col size="3">
+      <ion-button class="facebook" (click)="loginfacebook()">
+        <ion-icon name="logo-facebook"></ion-icon>
+      </ion-button>
+    </ion-col>-->
+
+    <div class="social-login">
+      <ion-button (click)="loginWithGoogle()"  expand="block" class="btn-google">
+        <ion-icon name="logo-google"></ion-icon>
+        Iniciar sesión con Google       
+      </ion-button>
+    </div>
+
+    <div class="social-login">
+      <ion-button (click)="loginWithFacebook()"  expand="block" class="btn-google">
+        <ion-icon name="logo-google"></ion-icon>
+        Iniciar sesión con Facebook       
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

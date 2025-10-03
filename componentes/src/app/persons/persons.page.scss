@@ -1,0 +1,14 @@
+.profile-header {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+
+    ion-avatar {
+        width: 5rem;
+        height: 5rem;
+    }
+}
+
+input[type="file"] {
+    display: none;
+}

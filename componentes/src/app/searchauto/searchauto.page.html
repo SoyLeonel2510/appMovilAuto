@@ -1,0 +1,29 @@
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button href="/principal">Back</ion-button>
+    </ion-buttons>
+      <ion-title size="large">Buscar Auto</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <ion-searchbar #placa (keydown.enter)="searchauto(placa)" animated="true" placeholder="Buscar Auto por Placa"></ion-searchbar>
+    
+    <!-- Muestra los datos del auto si existe -->
+    <ion-card *ngIf="auto">
+      <img [src]="'http://localhost:3000/imagenes/' + auto.image" alt="Imagen del auto" />
+
+    <ion-card-content class="card-content">
+      <div class="info-container">
+        <p><strong>Modelo:</strong> {{ auto.modelo }}</p>
+        <p><strong>Marca:</strong> {{ auto.marca }}</p>
+        <p><strong>Año:</strong> {{ auto.year }}</p>
+        <p><strong>Placa:</strong> {{ auto.placa }}</p>
+        <p><strong>Color:</strong> {{ auto.color }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+

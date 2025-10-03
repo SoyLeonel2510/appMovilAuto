@@ -1,0 +1,83 @@
+.car-container {
+  display: flex;
+  flex-direction: column; /* Coloca la imagen y el botón en una columna */
+  align-items: center; /* Centra los elementos horizontalmente */
+  max-width: 300px; /* Define el ancho máximo del contenedor */
+  margin: 0 auto; /* Centra el contenedor horizontalmente en la página */
+  padding: 10px;
+  background-color: transparent; /* Elimina cualquier fondo adicional */
+}
+
+.car-image {
+  width: 100%; /* Ajusta el ancho de la imagen al contenedor */
+  height: auto; /* Mantiene la proporción de la imagen */
+  display: block;
+}
+
+.overlay-btn {
+  margin-top: 10px; /* Espacio entre la imagen y el botón */
+  width: 100%; /* Botón con el mismo ancho que la imagen */
+  background-color: #007bff; /* Color de fondo del botón */
+  color: white; /* Color del texto del botón */
+  border-radius: 5px; /* Bordes redondeados para el botón */
+  text-align: center; /* Centra el texto del botón */
+  border: none; /* Elimina el borde del botón */
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); /* Sombra ligera para el botón */
+}
+
+//
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 16px 0;
+  color: #ffffff;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.category-item {
+  background: #2c2c2e;
+  border-radius: 8px;
+  text-align: center;
+  padding: 12px;
+  color: #ffffff;
+  transition: transform 0.2s ease-in-out;
+}
+
+.category-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.category-item p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.category-item:hover {
+  transform: scale(1.25);
+}
+
+ion-tab-bar {
+  --background: #1c1c1e;
+  --color-selected: #ff4500;
+}
+
+.salir{
+  position: absolute;
+  left: 310px;
+  top: 15%;
+}
+
+.perfil{
+position: absolute;
+left: 315px;
+top: 16%;
+}

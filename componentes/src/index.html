@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Ionic App</title>
+
+  <base href="/" />
+
+  <meta name="color-scheme" content="light dark" />
+  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="msapplication-tap-highlight" content="no" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
+
+  <!-- add to homescreen for ios -->
+  <!-- <meta name="apple-mobile-web-app-capable" content="yes" /> -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.0/firebase-app.js";
+    import { getAuth, signInWithPopup, signInWithRedirect, GoogleAuthProvider, FacebookAuthProvider } from "https://www.gstatic.com/firebasejs/11.3.0/firebase-auth.js";
+  
+    const firebaseConfig = {
+  apiKey: "AIzaSyCnJWVesIPwQCKnsYl_A_RhVBU5gA7S4Iw",
+  authDomain: "logrod-8ac3e.firebaseapp.com",
+  projectId: "logrod-8ac3e",
+  storageBucket: "logrod-8ac3e.firebasestorage.app",
+  messagingSenderId: "747568999738",
+  appId: "1:747568999738:web:12d2e701ba3899c8c57403"
+};
+  
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth();
+    const provider = new GoogleAuthProvider();
+    const facebookProvider = new FacebookAuthProvider();
+  
+    function isRunningInWebView() {
+      const userAgent = navigator.userAgent || navigator.vendor || window.opera; //chequea que tipo de disposito es 
+      return /android|iphone|ipad|ipod/i.test(userAgent) && window.matchMedia('(display-mode: standalone)').matches;
+    }
+  
+    // Inicio de sesión con Google
+  
+    window.loginWithGoogle = async function () {
+      try {
+        if (isRunningInWebView()) {
+          console.log("Usando signInWithRedirect() para WebView en Android/iOS");
+          await signInWithRedirect(auth, provider);
+        } else {
+          console.log("Usando signInWithPopup() para navegadores web");
+          const result = await signInWithPopup(auth, provider);
+          console.log("Usuario autenticado:", result.user);
+          // alert("Sesión iniciada con éxito: " + result.user.displayName);
+        }
+      } catch (error) {
+        console.error("Error en la autenticación con Google:", error);
+        // alert("Error al iniciar sesión");
+      }
+    };
+    
+     // Iniciar sesión con Facebook
+     window.loginWithFacebook = async function () {
+      try {
+        if (isRunningInWebView()) {
+          console.log("Usando signInWithRedirect() para Facebook en WebView");
+          await signInWithRedirect(auth, facebookProvider);
+        } else {
+          console.log("Usando signInWithPopup() para Facebook en navegadores");
+          const result = await signInWithPopup(auth, facebookProvider);
+          console.log("Usuario autenticado con Facebook:", result.user);
+        }
+      } catch (error) {
+        console.error("Error en la autenticación con Facebook:", error);
+      }
+    };
+  
+  </script>
+</head>
+
+<body>
+  <app-root></app-root>
+</body>
+
+</html>

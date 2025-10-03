@@ -1,0 +1,48 @@
+
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button default-href="#"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Registro Auto</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+          <form [formGroup]="autoForm" (ngSubmit)="onSubmit()">
+
+            <ion-item>
+              <input type="file" (change)="onFileSelected($event)" />
+            </ion-item><br>
+
+            <ion-item>
+              <ion-label position="stacked">Modelo</ion-label>
+              <ion-input formControlName="modelo"></ion-input>
+            </ion-item>
+  
+            <ion-item>
+              <ion-label position="stacked">Marca</ion-label>
+              <ion-input formControlName="marca"></ion-input>
+            </ion-item>
+  
+            <ion-item>
+              <ion-label position="stacked">Year</ion-label>
+              <ion-input formControlName="year"></ion-input>
+            </ion-item>
+  
+            <ion-item>
+              <ion-label position="stacked">Placa</ion-label>
+              <ion-input formControlName="placa"></ion-input>
+            </ion-item>
+  
+            <ion-item>
+              <ion-label position="stacked">Color</ion-label>
+              <ion-input formControlName="color"></ion-input>
+            </ion-item>
+  
+            <ion-button expand="block" type="submit" [disabled]="autoForm.invalid">Registrar Auto</ion-button>
+          </form>
+</ion-content>
+

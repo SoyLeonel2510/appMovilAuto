@@ -1,0 +1,90 @@
+<ion-header collapse="condense">
+  <ion-toolbar>
+    <div class="salir">
+      @if (typeusers_id == 1) {    
+        <ion-buttons slot="primary" (click)="Cerrar()" >
+          <ion-button>
+            <ion-label>Cerrar</ion-label>
+          </ion-button>
+        </ion-buttons>
+      }
+    </div>
+      
+    <ion-title>Principal</ion-title>
+    <br>  
+    
+    <div class="perfil">
+      @if (typeusers_id==2) {
+        <ion-buttons slot="primary" (click)="Perfil()">
+          <ion-button>
+            <ion-label>Perfil</ion-label>
+            
+          </ion-button>
+        </ion-buttons>
+      }
+      </div>
+    
+    <ion-buttons slot="start">
+      <ion-button href="/searchauto">Buscar Auto</ion-button>
+    </ion-buttons>
+ 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+  
+  <h1 class="section-title">Explorar Autos</h1>
+  <div class="car-container">
+    @if (typeusers_id==1) {
+      <img src="../../assets/registro.png" alt="Registro de auto" class="car-image">
+      <ion-button size="default" [routerLink]="['/registroauto']" class="overlay-btn">Registrar Auto</ion-button>
+      <ion-button size="default" [routerLink]="['/reserva']" class="overlay-btn">Reservar Auto</ion-button>  
+    }
+    @if (typeusers_id==2) {
+      <ion-button size="default" [routerLink]="['/reserva']" class="overlay-btn">Reservar Auto</ion-button>
+    }
+      <ion-card *ngFor="let auto of autos">
+      <img src="http://localhost:3000/imagenes/{{ auto.image }}"  alt="Imagen del auto" />
+  
+      <ion-card-content class="card-content">
+        <div class="info-container">
+          <p><strong>Modelo:</strong> {{auto.modelo }}</p>
+          <p><strong>Marca:</strong> {{auto.marca}}</p>
+          <p><strong>Year:</strong> {{auto.year }}</p>
+          <p><strong>Placa:</strong> {{auto.placa }}</p>
+          <p><strong>Color:</strong> {{auto.color }}</p>
+        </div>
+        
+        @if (typeusers_id == 1) {
+          <ion-button color="warning" fill="outline" class="small-button" (click)="editarAuto(auto.id)">
+            Editar
+          </ion-button>
+          <ion-button color="danger" fill="outline" class="small-button" (click)="deleteauto(auto.id)">
+            Eliminar
+          </ion-button>
+        }
+       
+      </ion-card-content>
+    </ion-card>
+
+    
+  </div>
+
+
+  <!--<ion-content>
+    <ion-list>
+      <ion-item *ngFor="let auto of autos" (click)="editarAuto(auto.id)">
+        <ion-label>
+          <h2>{{ auto.modelo }} - {{ auto.marca }}</h2>
+          <p>Placa: {{ auto.placa }} | Año: {{ auto.year }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-content>-->
+  
+
+</ion-content>
+
+
+
+

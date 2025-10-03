@@ -1,0 +1,77 @@
+<ion-header collapse="condense">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/principal" [innerText]=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-buttons
+      slot="primary"
+      (click)="form.disabled ? habilitarFormulario() : actualizarPerfil()"
+    >
+      <ion-button fill="outline">
+        {{ form.disabled ? "Editar" : "Guardar" }}
+        <ion-icon slot="end" name="create"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-content>
+    <form [formGroup]="form">
+      <ion-list formGroupName="person">
+        <div class="profile-header">
+          <ion-avatar>
+            <ion-img
+              (click)="imagen.click()"
+              [src]="imgProfile"
+              alt="Profile Picture"
+            />
+          </ion-avatar>
+          <ion-button (click)="imagen.click()" fill="clear"
+            >Cambiar foto</ion-button
+          >
+        </div>
+
+        <input type="file" #imagen (change)="obtenerImagen($event)" />
+
+        <ion-item>
+          <ion-label position="stacked">Name</ion-label>
+          <ion-input formControlName="name"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Lastname</ion-label>
+          <ion-input formControlName="lastname"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">CI</ion-label>
+          <ion-input formControlName="ci"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Address</ion-label>
+          <ion-input formControlName="address"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Phone</ion-label>
+          <ion-input formControlName="phone"></ion-input>
+        </ion-item>
+
+        
+        <ion-tab-bar slot="bottom" >
+          <ion-tab-button tab="exit" (click)="Cerrar()">
+            <ion-label>Cerrar Sesión</ion-label>
+          </ion-tab-button>
+        </ion-tab-bar>
+
+        <!--<ion-button size="default" routerLink='/welcome' class="overlay-btn">Cerrar Sesión</ion-button>-->
+      </ion-list>
+    </form>
+  </ion-content>
+  
+</ion-content>

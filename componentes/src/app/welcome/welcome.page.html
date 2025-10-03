@@ -1,0 +1,29 @@
+<ion-header >
+  <ion-toolbar>
+    <ion-title>Welcome</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+
+
+  
+  <!-- Contenedor de automóviles -->
+  <div class="cars-container">
+    <!-- Primera imagen del automóvil deportivo -->
+    <div class="car-container">
+      <img src="../../assets/Carpool-amico.png">
+      <!-- Botones debajo de la imagen -->
+      <div class="buttons-container">
+        <ion-button expand="block" [routerLink]="['/login']" class="overlay-btn">Iniciar sesión</ion-button>
+        <ion-button expand="block" [routerLink]="['/registro']" class="overlay-btn">Crear cuenta</ion-button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <div class="footer">
+    © 2024 Tu Empresa. Todos los derechos reservados.
+  </div>
+</ion-content>

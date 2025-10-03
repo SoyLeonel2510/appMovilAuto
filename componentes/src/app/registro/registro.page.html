@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button default-href="#"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Registro</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <form >
+    <ion-item>
+      <ion-label position="floating">Nombre </ion-label>
+      <ion-input #nombre type="users" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Apellido</ion-label>
+      <ion-input #apellido type="users" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input #email type="email" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Password</ion-label>
+      <ion-input #password type="password" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Tipo Usuario</ion-label>
+      <ion-input #typeusers_id type="" required></ion-input>
+    </ion-item>
+
+    <br>
+    <ion-button expand="block" type="submit" (click)="registrar(nombre,apellido,email,password,typeusers_id)">Registrar</ion-button>
+  </form>
+ 
+</ion-content>

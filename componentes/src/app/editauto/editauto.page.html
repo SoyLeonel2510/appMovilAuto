@@ -1,0 +1,68 @@
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      
+      <ion-buttons slot="start">
+        <ion-button href="/principal">back</ion-button>
+      </ion-buttons>
+    
+      <ion-title>Editar Auto</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="image-container">
+    <img src="http://localhost:3000/imagenes/{{ auto.image }}" alt="auto Image" class="auto-image"/>
+  </div><br/>
+
+  <input type="file" #fileInput (change)="updateImg($event)" accept="image/*" hidden />
+
+  
+  <ng-container >
+    <ion-item>
+      <ion-label position="stacked">Modelo</ion-label>
+      <ion-input [(ngModel)]="auto.modelo" ></ion-input>
+    
+    </ion-item>
+  
+    {{auto.modelo}}
+
+    <ion-item>
+      <ion-label position="stacked">Marca</ion-label>
+      <ion-input [(ngModel)]="auto.marca"  ></ion-input>
+    </ion-item>
+  
+    <ion-item>
+      <ion-label position="stacked">Año</ion-label>
+      <ion-input type="number" [(ngModel)]="auto.year" ></ion-input>
+    </ion-item>
+  
+    <ion-item>
+      <ion-label position="stacked">Placa</ion-label>
+      <ion-input [(ngModel)]="auto.placa"  ></ion-input>
+    </ion-item>
+  
+    <ion-item>
+      <ion-label position="stacked">Color</ion-label>
+      <ion-input [(ngModel)]="auto.color" ></ion-input>
+    </ion-item>
+
+    <ion-button (click)="updateAuto()">
+      <ion-label>Actualizar</ion-label>
+    </ion-button>
+ 
+  <ion-button (click)="triggerFileInput()">
+    <ion-label>Editar Foto</ion-label>
+  </ion-button>
+
+  </ng-container>
+      
+  
+  
+  
+
+
+  
+  
+
+
+
